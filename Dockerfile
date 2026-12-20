@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- build ----
-FROM golang:1.27.5 AS build
+FROM golang:1.27.5@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a AS build
 WORKDIR /src
 
 # Cache modules first.
@@ -25,7 +25,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 RUN mkdir -p /out/data && chown 65532:65532 /out/data
 
 # ---- runtime ----
-FROM gcr.io/distroless/static-debian13:nonroot
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 COPY --from=build /out/go-bookshelf /usr/local/bin/go-bookshelf
 # The only outbound HTTPS go-bookshelf makes is OIDC discovery and token
 # exchange, and that is enough to need a CA bundle. Pin it explicitly rather
